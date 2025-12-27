@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+
+local/
+data/
+typeSchema/*.json
+
+**/*.rivet-data

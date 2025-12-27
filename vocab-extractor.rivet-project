@@ -1,0 +1,1265 @@
+version: 4
+data:
+  attachedData:
+    trivet:
+      testSuites: []
+      version: 1
+  graphs:
+    S9dqSB8yadtRZU4B6Fjdj:
+      metadata:
+        description: ""
+        id: S9dqSB8yadtRZU4B6Fjdj
+        name: word-stems
+      nodes:
+        '[0uf6FXltgquE3_yW9jEa3]:destructure "*.parse.root"':
+          data:
+            paths:
+              - $.wordStemsRaw
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"*.yaml" krqVaQMsePh_Gy8AVmA-p/object
+          splitRunMax: 1000
+          visualData: 1357.4731350332697/208.6366123103371/198.84740983111055/132//
+        '[80VZ0t_RCDARPC7sqRugv]:object "default.chunkindexes"':
+          data:
+            jsonTemplate: |-
+              [
+                0,
+                1,
+                2
+              ]
+          outgoingConnections:
+            - output->"input.chunkindex" fd1feWPJRoa5SHn9ivXkp/default
+          visualData: -418.1826473908919/660.024317069574/230/311//
+        '[B9qo6jJglDK0lUhcqRjih]:text "desc.find_stem"':
+          data:
+            normalizeLineEndings: true
+            text: >-
+              Find all occurrences of each word stem in the source text.
+
+              {{desc.lang}}
+
+              The output is a single array of `WordStem` assigned to root attribute `wordStems`.
+
+              Each `WordStem` has the following attributes:
+
+              - `value`: The string value of the word stem.
+
+              - `occurrences`: A list of `TextOccurrence`, with an item for every occurrence of the word stem in the source text.
+
+              Each `TextOccurrence` has the following attributes:
+
+              - `wordIndex`: The location of the word stem within the source text, as a positive integer count of the number of words before the word containing this word stem.
+          outgoingConnections:
+            - output->"*.openai.find_stems" ZWM4lxT1AlyClTxP8_x3p/systemPrompt
+          visualData: 1097.2688158343692/521.4559727683762/354.49889514532515/107//
+        '[FDVOQipeHsljZ8LB00X02]:graphOutput "Graph Output"':
+          data:
+            dataType: object[]
+            id: wordstems
+          visualData: 1978.3226226549218/1074.409438735755/300/297//
+        '[GoyTni0iQJcI24f1v3xfn]:extractJson "parse"':
+          outgoingConnections:
+            - output->"*.openai.find_stems" ZWM4lxT1AlyClTxP8_x3p/responseSchema
+          visualData: 1027.938771768897/1094.4835127653787/280/143//
+        '[MIf-d6p00uhs8lUxeBgEw]:graphInput "input.sourcetextchunk"':
+          data:
+            dataType: string[]
+            defaultValue: ""
+            id: sourceTextChunks
+            useDefaultValueInput: true
+          outgoingConnections:
+            - data->"*.openai.get_stems" uB1kW9da3diX66OGCO7md/prompt
+            - data->"*.prompt" m6Djo0-so_nsEnh8mX6FF/sourceText
+          visualData: -54.279211776218645/253.63499146455032/300/309//
+        '[OuzETOV-vR_lYTAxrJbEv]:extractJson "*.parse"':
+          isSplitRun: true
+          outgoingConnections:
+            - output->"*.parse.root" jDJPxjB5IgD3O15wBNC1V/object
+          splitRunMax: 1000
+          visualData: 1984.4698985818875/683.8268056191337/186.5979622584482/133//
+        '[UCNldXv3crd01btgKCG7H]:readFile "schema.wordstemsraw"':
+          data:
+            asBinary: false
+            errorOnMissingFile: false
+            path: /Users/anyone/Documents/owen/vocab-extractor/typeSchema/WordStemsRaw.json
+            text: ""
+            usePathInput: false
+          outgoingConnections:
+            - content->"parse" be6p4fsOu0HejXO4PF1l-/input
+          visualData: 7.3770652474620135/518.5005923086748/315.6042454531919/306//
+        '[ZWM4lxT1AlyClTxP8_x3p]:chat "*.openai.find_stems"':
+          data:
+            additionalParameters: []
+            cache: false
+            enableFunctionUse: false
+            headers: []
+            maxTokens: 512
+            modalitiesIncludeAudio: false
+            modalitiesIncludeText: false
+            model: gpt-4.1
+            outputUsage: false
+            parallelFunctionCalling: true
+            reasoningEffort: ""
+            responseFormat: json_schema
+            responseSchemaName: ""
+            stop: ""
+            temperature: 0
+            text: ""
+            top_p: 1
+            useAdditionalParametersInput: false
+            useAsGraphPartialOutput: true
+            useFrequencyPenaltyInput: false
+            useMaxTokensInput: false
+            useModelInput: false
+            usePredictedOutput: false
+            usePresencePenaltyInput: false
+            useReasoningEffortInput: false
+            useResponseSchemaNameInput: false
+            useServerTokenCalculation: true
+            useStop: false
+            useStopInput: false
+            useTemperatureInput: false
+            useTopP: false
+            useTopPInput: false
+            useUseTopPInput: false
+            useUserInput: false
+          isSplitRun: true
+          outgoingConnections:
+            - response->"*.parse" OuzETOV-vR_lYTAxrJbEv/input
+          splitRunMax: 1000
+          visualData: 1499.0806323860065/615.9796850363496/350.9142142661483/95//
+        '[b7Oxo_KlieJTd2GoplzSj]:readFile "schema.wordstems"':
+          data:
+            asBinary: false
+            errorOnMissingFile: false
+            path: /Users/anyone/Documents/owen/vocab-extractor/typeSchema/WordStems.json
+            text: ""
+            usePathInput: false
+          outgoingConnections:
+            - content->"parse" GoyTni0iQJcI24f1v3xfn/input
+          visualData: 666.6604819172584/1057.570503191501/315.6042454531919/128//
+        '[be6p4fsOu0HejXO4PF1l-]:extractJson "parse"':
+          outgoingConnections:
+            - output->"*.openai.get_stems" uB1kW9da3diX66OGCO7md/responseSchema
+          visualData: 402.9829865541343/573.883290394641/280/306//
+        '[fd1feWPJRoa5SHn9ivXkp]:graphInput "input.chunkindex"':
+          data:
+            dataType: number[]
+            id: chunkIndexes
+            useDefaultValueInput: true
+          outgoingConnections:
+            - data->"merge" worCPa7zYFM-sJy2WGxjJ/chunkIndex
+          visualData: -113.56039287275887/799.3708651780233/300/304//
+        '[jDJPxjB5IgD3O15wBNC1V]:destructure "*.parse.root"':
+          data:
+            paths:
+              - $.wordStems
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"merge" worCPa7zYFM-sJy2WGxjJ/chunkWords
+          splitRunMax: 1000
+          visualData: 2250.151626891054/684.2491826952448/240.87306650431856/135//
+        '[krqVaQMsePh_Gy8AVmA-p]:toYaml "*.yaml"':
+          isSplitRun: true
+          outgoingConnections:
+            - yaml->"*.prompt" m6Djo0-so_nsEnh8mX6FF/wordStemsRaw
+          splitRunMax: 1000
+          visualData: 721.8744206180166/790.7499792913264/205/314//
+        '[m6Djo0-so_nsEnh8mX6FF]:text "*.prompt"':
+          data:
+            normalizeLineEndings: true
+            text: |-
+              # word stems
+
+              ```yaml
+              {{wordStemsRaw}}
+              ```
+
+              # source text
+
+              {{sourceText}}
+          isSplitRun: true
+          outgoingConnections:
+            - output->"*.openai.find_stems" ZWM4lxT1AlyClTxP8_x3p/prompt
+          splitRunMax: 1000
+          visualData: 992.2712370456014/759.8827423334042/330/126//
+        '[nzuOq-HzMUoJg9gBW_v3W]:text "desc.get_stems"':
+          data:
+            normalizeLineEndings: true
+            objectPath: ""
+            text: >-
+              Identify the complete list of unique word stems present in the
+              given source text. A word stem is the linguistic root without any
+              declension, prefix or suffix particles.
+
+              {{lang_instruct}}
+          outgoingConnections:
+            - output->"*.openai.get_stems" uB1kW9da3diX66OGCO7md/systemPrompt
+          visualData: 196.20721246053523/52.81180905304585/376.8939363009425/308//
+        '[sDvNbivRg_8gf5vj_JmYa]:extractJson "*.parse"':
+          isSplitRun: true
+          outgoingConnections:
+            - output->"*.parse.root" 0uf6FXltgquE3_yW9jEa3/object
+          splitRunMax: 1000
+          visualData: 1071.9707596494823/206.95740876357468/183.53560036528233/80//
+        '[u0CQmxCSgiDWxaUUxAqo4]:object "default.sourcetextchunks"':
+          data:
+            jsonTemplate: |-
+              [
+                "준일을 기다리는 동안 나는 산호에게서 지난주 이사를 마친 한뫼 어머니 얘기를 듣는다",
+                "삼십삼 년 가까이 한집에서 꾸려 온 살림을 옮기는 것이라 짐이 어마무시했다고",
+                "웬만큼 추리고 나누고 버렸는데도 많아서 결국 톤 트럭 다섯 대가 동원되었다고 하는데"
+              ]
+          outgoingConnections:
+            - output->"input.sourcetextchunk" MIf-d6p00uhs8lUxeBgEw/default
+          visualData: -425.418960388191/193.28212874377917/230/312//
+        '[uB1kW9da3diX66OGCO7md]:chat "*.openai.get_stems"':
+          data:
+            additionalParameters: []
+            cache: false
+            enableFunctionUse: false
+            headers: []
+            maxTokens: 512
+            modalitiesIncludeAudio: false
+            modalitiesIncludeText: false
+            model: gpt-4.1
+            outputUsage: false
+            parallelFunctionCalling: true
+            reasoningEffort: ""
+            responseFormat: json_schema
+            responseSchemaName: ""
+            stop: ""
+            temperature: 0
+            text: ""
+            top_p: 1
+            useAdditionalParametersInput: false
+            useAsGraphPartialOutput: true
+            useFrequencyPenaltyInput: false
+            useMaxTokensInput: false
+            useModelInput: false
+            usePredictedOutput: false
+            usePresencePenaltyInput: false
+            useReasoningEffortInput: false
+            useResponseSchemaNameInput: false
+            useServerTokenCalculation: true
+            useStop: false
+            useStopInput: false
+            useTemperatureInput: false
+            useTopP: false
+            useTopPInput: false
+            useUseTopPInput: false
+            useUserInput: false
+          isSplitRun: true
+          isSplitSequential: true
+          outgoingConnections:
+            - response->"*.parse" sDvNbivRg_8gf5vj_JmYa/input
+          splitRunMax: 1000
+          visualData: 668.2229009039503/245.66976689730737/350.9142142661483/71//
+        '[wOZAktVpgdcrnPDotG1N_]:text "desc.lang"':
+          data:
+            code: ""
+            normalizeLineEndings: true
+            text: >-
+              The source text language is **korean**.
+
+              Verb stems are in conjugated in dictionary form (ex. "가다", "있다").
+
+              Particles (ex. "에", "에서", "는") and proper nouns are removed and are not included as separate word stems.
+
+              Some source text words may be abbreviated (ex. "것을" as "걸", "것은" as "건"); in these cases, the stem is not abbreviated.
+
+              "겁니다" is treated as 2 word stems: "것" and "이다".
+          description: Instructions for definition of a word stem for a single language.
+          outgoingConnections:
+            - output->"desc.find_stem" B9qo6jJglDK0lUhcqRjih/desc.lang
+            - output->"desc.get_stems" nzuOq-HzMUoJg9gBW_v3W/lang_instruct
+          visualData: -207.93719720632237/-42.867666219524295/330/293//
+        '[wQxsV37bCrZjVYsd_TM8n]:object "test.chunkwords"':
+          data:
+            code: ""
+            jsonTemplate: |-
+              [
+                [
+                  {
+                    "value": "기다리다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 1
+                      }
+                    ]
+                  },
+                  {
+                    "value": "동안",
+                    "occurrences": [
+                      {
+                        "wordIndex": 2
+                      }
+                    ]
+                  },
+                  {
+                    "value": "산호",
+                    "occurrences": [
+                      {
+                        "wordIndex": 4
+                      }
+                    ]
+                  },
+                  {
+                    "value": "지난주",
+                    "occurrences": [
+                      {
+                        "wordIndex": 6
+                      }
+                    ]
+                  },
+                  {
+                    "value": "이사",
+                    "occurrences": [
+                      {
+                        "wordIndex": 7
+                      }
+                    ]
+                  },
+                  {
+                    "value": "마치다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 8
+                      }
+                    ]
+                  },
+                  {
+                    "value": "어머니",
+                    "occurrences": [
+                      {
+                        "wordIndex": 10
+                      }
+                    ]
+                  },
+                  {
+                    "value": "얘기",
+                    "occurrences": [
+                      {
+                        "wordIndex": 11
+                      }
+                    ]
+                  },
+                  {
+                    "value": "듣다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 12
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "value": "삼십삼",
+                    "occurrences": [
+                      {
+                        "wordIndex": 0
+                      }
+                    ]
+                  },
+                  {
+                    "value": "년",
+                    "occurrences": [
+                      {
+                        "wordIndex": 1
+                      }
+                    ]
+                  },
+                  {
+                    "value": "가깝다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 2
+                      }
+                    ]
+                  },
+                  {
+                    "value": "한집",
+                    "occurrences": [
+                      {
+                        "wordIndex": 3
+                      }
+                    ]
+                  },
+                  {
+                    "value": "꾸리다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 4
+                      }
+                    ]
+                  },
+                  {
+                    "value": "오다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 5
+                      }
+                    ]
+                  },
+                  {
+                    "value": "살림",
+                    "occurrences": [
+                      {
+                        "wordIndex": 6
+                      }
+                    ]
+                  },
+                  {
+                    "value": "옮기다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 7
+                      }
+                    ]
+                  },
+                  {
+                    "value": "것",
+                    "occurrences": [
+                      {
+                        "wordIndex": 8
+                      }
+                    ]
+                  },
+                  {
+                    "value": "짐",
+                    "occurrences": [
+                      {
+                        "wordIndex": 10
+                      }
+                    ]
+                  },
+                  {
+                    "value": "어마무시하다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 11
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "value": "추리다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 1
+                      }
+                    ]
+                  },
+                  {
+                    "value": "나누다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 2
+                      }
+                    ]
+                  },
+                  {
+                    "value": "버리다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 3
+                      }
+                    ]
+                  },
+                  {
+                    "value": "많다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 5
+                      }
+                    ]
+                  },
+                  {
+                    "value": "결국",
+                    "occurrences": [
+                      {
+                        "wordIndex": 6
+                      }
+                    ]
+                  },
+                  {
+                    "value": "트럭",
+                    "occurrences": [
+                      {
+                        "wordIndex": 8
+                      }
+                    ]
+                  },
+                  {
+                    "value": "동원되다",
+                    "occurrences": [
+                      {
+                        "wordIndex": 13
+                      }
+                    ]
+                  }
+                ]
+              ]
+          disabled: true
+          visualData: 1076.0724196584931/1289.305347515793/230/313//
+        '[worCPa7zYFM-sJy2WGxjJ]:code "merge"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              const wordStems = new Map()
+
+              function addWordStem(wordStem, chunkIndex) {
+                wordStem = {
+                  value: wordStem.value,
+                  occurrences: wordStem.occurrences.map(o => {
+                    return {
+                      wordIndex: o.wordIndex,
+                      chunkIndex
+                    }
+                  })
+                }
+                
+                if (!wordStems.has(wordStem.value)) {
+                  wordStems.set(wordStem.value, {
+                    value: wordStem.value,
+                    occurrences: []
+                  })
+                }
+
+                wordStems.get(wordStem.value).occurrences.push(
+                  ...wordStem.occurrences
+                )
+              }
+
+              function mergeChunkWords(chunkWords, chunkIndexes) {
+                chunkWords.forEach((cw, ci) => {
+                  cw.forEach(w => {
+                    addWordStem(w, chunkIndexes[ci])
+                  })
+                })
+
+                return Array.from(wordStems.values())
+              }
+
+              return {
+                wordstems: {
+                  type: 'object[]',
+                  value: mergeChunkWords(
+                    inputs.chunkWords.value, 
+                    inputs.chunkIndex.value.map(ci => parseInt(ci))
+                  )
+                }
+              };
+            inputNames:
+              - chunkWords
+              - chunkIndex
+            outputNames:
+              - wordstems
+          description: Combine results from multiple chunks, merging shared word stems.
+          outgoingConnections:
+            - wordstems->"Graph Output" FDVOQipeHsljZ8LB00X02/value
+          visualData: 1517.9291533173969/869.087496428948/337.93308680200744/280//
+    gYm0T7CAS0rCpNed6c9NV:
+      metadata:
+        description: ""
+        id: gYm0T7CAS0rCpNed6c9NV
+        name: vocab-extractor
+      nodes:
+        '[0Cx4unwVTMUuY9U8938rj]:subGraph "graph.wordstems"':
+          data:
+            graphId: S9dqSB8yadtRZU4B6Fjdj
+            useAsGraphPartialOutput: false
+            useErrorOutput: false
+          outgoingConnections:
+            - wordstems->"graph.write" DkqJzsDn4qG8euW3dn4Ko/wordStems
+          visualData: 665.8087641043716/467.31793755662363/330/297//
+        '[85x_Zabv0t_mtAKyggzzt]:pop "Pop"':
+          outgoingConnections:
+            - lastItem->"graph.write" DkqJzsDn4qG8euW3dn4Ko/sourceTextFile
+          visualData: 170.2514258002787/731.5524511702076/230/311//
+        '[DkqJzsDn4qG8euW3dn4Ko]:subGraph "graph.write"':
+          data:
+            graphId: uqvzYd5WFrIJVDFYqJmFR
+            useAsGraphPartialOutput: false
+            useErrorOutput: false
+          visualData: 1147.4932263151015/455.592524319307/330/302//
+        '[EOiRw4ed1TXaqWwK2eCe7]:split "split"':
+          data:
+            delimiter: /
+            regex: false
+          outgoingConnections:
+            - splitString->"Pop" 85x_Zabv0t_mtAKyggzzt/array
+          visualData: -143.03723206137792/729.762230268141/151.104095051204/310//
+        '[MGqzT1VzmeFbbzIKTHwlQ]:destructure "*.destruct"':
+          data:
+            paths:
+              - $.chunk
+              - $.index
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"graph.wordstems" 0Cx4unwVTMUuY9U8938rj/sourceTextChunks
+            - match_1->"graph.wordstems" 0Cx4unwVTMUuY9U8938rj/chunkIndexes
+          splitRunMax: 1000
+          visualData: 256.50967477210116/459.0488113655597/267.1953260851858/301//
+        '[OQGBZ39r2fysQNcNkEDOY]:graphInput "input.chunkstart"':
+          data:
+            dataType: number
+            defaultValue: "46"
+            id: chunkStart
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/chunkStart
+          visualData: -680.2010939921636/219.67136647136562/276.835425793245/319//
+        '[QPGM-Iz_634lriWPxRI5H]:subGraph "graph.sourcetext"':
+          data:
+            graphId: tQg6CFgBtB5y7gO_Liris
+            useAsGraphPartialOutput: false
+            useErrorOutput: false
+          outgoingConnections:
+            - sourcetextchunks->"*.destruct" MGqzT1VzmeFbbzIKTHwlQ/object
+          visualData: -207.47624657264058/446.95430183503765/330/309//
+        '[TmLiiBdRwzsdNfNTVOKhs]:text "id"':
+          data:
+            normalizeLineEndings: true
+            text: data.word-stems
+          outgoingConnections:
+            - output->"data.word-stems" pAB4nyDGQ0AsKVOKHWhhM/datasetId
+          visualData: 336.90454679923596/191.64379075526432/176.43899750419428/306//
+        '[bn4Z6Y_y1NN8p8qla2Nbb]:graphInput "input.chunkcount"':
+          data:
+            dataType: number
+            defaultValue: "20"
+            id: chunkCount
+            useDefaultValueInput: false
+          description: Count of chunks from within source text. To not limit, provide a
+            negative value.
+          outgoingConnections:
+            - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/chunkLength
+          visualData: -678.2711170479669/425.2542947404687/287.8349928705046/321//
+        '[jjH3ZRSl2aCQIRPifkfsI]:graphInput "input.sourcetextpath"':
+          data:
+            dataType: string
+            defaultValue: /Users/anyone/Documents/owen/vocab-extractor/data/sourceText/한뫼의-방.txt
+            editor: auto
+            id: sourceTextPath
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/sourceTextPath
+            - data->"split" EOiRw4ed1TXaqWwK2eCe7/string
+          visualData: -617.400466690516/671.115457088351/268.8199608429352/320//
+        '[pAB4nyDGQ0AsKVOKHWhhM]:createDataset "data.word-stems"':
+          outgoingConnections:
+            - datasetId_out->"graph.write" DkqJzsDn4qG8euW3dn4Ko/datasetId
+          visualData: 584.703917418598/231.84236994885526/280/304//
+    tQg6CFgBtB5y7gO_Liris:
+      metadata:
+        description: ""
+        id: tQg6CFgBtB5y7gO_Liris
+        name: source-text
+      nodes:
+        '[6AHYnsZjG6qIgsI-hrsqZ]:extractRegex "clean.sourcetext"':
+          data:
+            errorOnFailed: true
+            regex: ([가-힣]+[,.?!;\-—]*)
+            text: ""
+            useRegexInput: false
+          outgoingConnections:
+            - matches->"sourcetext" u8rJgQHhMZHrQ9OzsrZ1D/strings
+          visualData: -1036.905613644037/297.46734039073056/294.82155035259416/182//
+        '[9TnkiR9FGQcJkCPGkg2SD]:code "enum.chunks"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                enumerated: {
+                  type: 'object[]',
+                  value: inputs.chunks.value.map((chunk, idx) => {
+                    return {
+                      index: idx,
+                      chunk: chunk
+                    }
+                  })
+                }
+              }
+            inputNames:
+              - chunks
+            outputNames:
+              - enumerated
+          outgoingConnections:
+            - enumerated->"slice.chunks" osqV0Bo_Wu--wV2Ka54k0/input
+          visualData: -340.13671299881304/270.7932047233539/230/317//
+        '[Ry6Ke58Yh22wJ0PXd7gXa]:graphOutput "output.chunks"':
+          data:
+            dataType: object[]
+            id: sourcetextchunks
+          visualData: 281.14434168237347/341.34677705568686/300/298//
+        '[Y91cddKjmXasS9oBfXC-C]:readFile "read.sourcetext"':
+          data:
+            asBinary: false
+            errorOnMissingFile: true
+            path: /Users/anyone/Documents/owen/vocab-extractor/data/sourceText/한뫼의-방.txt
+            usePathInput: true
+          outgoingConnections:
+            - content->"clean.sourcetext" 6AHYnsZjG6qIgsI-hrsqZ/input
+          visualData: -1373.4106697113375/302.6720578141565/280/182//
+        '[Zib2wwrn6Fs2RWFTlw6Og]:code "array.length"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                len: {
+                  type: 'number',
+                  value: inputs.arr.value.length
+                }
+              }
+            inputNames:
+              - arr
+            outputNames:
+              - len
+          outgoingConnections:
+            - len->"If/Else" iuN64pXfbWqwRK4v8GtMu/false
+          visualData: -314.47073673806824/776.7422541767751/230/320//
+        '[Zkl8VFQXcGD0BErsJRvTo]:compare "ispositive"':
+          data:
+            comparisonFunction: ">"
+          outgoingConnections:
+            - output->"If/Else" iuN64pXfbWqwRK4v8GtMu/if
+          visualData: -520.4695216996184/1058.2739269575604/190/313//
+        '[iONI6mOSMTBkthrbFhFPo]:graphInput "input.chunkstart"':
+          data:
+            dataType: number
+            defaultValue: "0"
+            id: chunkStart
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"slice.chunks" osqV0Bo_Wu--wV2Ka54k0/start
+          visualData: -969.6108390544886/752.0728123611182/330/315//
+        '[iuN64pXfbWqwRK4v8GtMu]:ifElse "If/Else"':
+          data:
+            unconnectedControlFlowExcluded: true
+          outgoingConnections:
+            - output->"slice.chunks" osqV0Bo_Wu--wV2Ka54k0/count
+          visualData: 28.860571531182302/919.2247471085142/205/321//
+        '[mcMxHsHaqSvOupxmI0oL-]:number "Number"':
+          data:
+            round: false
+            roundTo: 0
+            value: 0
+          outgoingConnections:
+            - value->"ispositive" Zkl8VFQXcGD0BErsJRvTo/b
+          visualData: -870.6674561342542/1202.4730764306457/230/314//
+        '[osqV0Bo_Wu--wV2Ka54k0]:slice "slice.chunks"':
+          data:
+            useCountInput: true
+            useStartInput: true
+          outgoingConnections:
+            - output->"output.chunks" Ry6Ke58Yh22wJ0PXd7gXa/value
+          visualData: -35.27602274959346/439.8958611653811/230/304//
+        '[qPWliJvf9u9fTadbLfOjF]:graphInput "input.chunklength"':
+          data:
+            dataType: number
+            defaultValue: "5"
+            id: chunkLength
+            useDefaultValueInput: true
+          outgoingConnections:
+            - data->"If/Else" iuN64pXfbWqwRK4v8GtMu/true
+            - data->"ispositive" Zkl8VFQXcGD0BErsJRvTo/a
+          visualData: -950.2601954068523/1001.3108720798335/330/312//
+        '[u8rJgQHhMZHrQ9OzsrZ1D]:code "sourcetext"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                string: {
+                  type: 'string',
+                  value: inputs.strings.value.join(' ')
+                }
+              };
+            inputNames:
+              - strings
+            outputNames:
+              - string
+          outgoingConnections:
+            - string->"sourcetext.chunks" uamIrjwiJsPdEeOanB3Pv/string
+          visualData: -690.3769341020234/293.5141711534096/230/182//
+        '[uamIrjwiJsPdEeOanB3Pv]:split "sourcetext.chunks"':
+          data:
+            code: ""
+            delimiter: "[,.?!]\\s*"
+            regex: ([가-힣]+[,.?!;\-—]*)
+          outgoingConnections:
+            - splitString->"array.length" Zib2wwrn6Fs2RWFTlw6Og/arr
+            - splitString->"enum.chunks" 9TnkiR9FGQcJkCPGkg2SD/chunks
+          visualData: -711.2436836361694/574.9311673810465/318.01208798636435/289//
+        '[zIZpsaJAVT9aL2wD0KnBA]:graphInput "input.sourcetextpath"':
+          data:
+            dataType: string
+            defaultValue: /Users/anyone/Documents/owen/vocab-extractor/data/sourceText/한뫼의-방.txt
+            editor: auto
+            id: sourceTextPath
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"read.sourcetext" Y91cddKjmXasS9oBfXC-C/path
+          visualData: -1706.7974195104202/291.17576897126355/268.8199608429352/297//
+    uqvzYd5WFrIJVDFYqJmFR:
+      metadata:
+        description: ""
+        id: uqvzYd5WFrIJVDFYqJmFR
+        name: write-word-stems
+      nodes:
+        '[12MIdxPq8IMZn1efKW7vA]:destructure "*.row.occur"':
+          data:
+            paths:
+              - $.data[1]
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"*.tryparse" _mIlpc2n3sh976_7VRUrj/str
+          splitRunMax: 1000
+          visualData: 1670.138398515215/983.3062142748133/222.1943679603619/317//
+        '[2MnpoUVYIOVryUUmJ6P7u]:graphInput "input.wordstems"':
+          data:
+            dataType: object[]
+            id: wordStems
+            useDefaultValueInput: true
+          outgoingConnections:
+            - data->"*.id.ws" LPe6p_UmyywEC-bfEDhg4/object
+            - data->"*.row.wordstem" c9t1ZpvUGLQ1DwfVDC9UE/wordstem
+          visualData: 568.0958628757173/820.5310337410843/330/319//
+        '[Dd392lLAM7vwz9D_K-el8]:getDatasetRow "*.load.wordstem"':
+          data:
+            datasetId: data.word-stems
+            rowId: ""
+            useDatasetIdInput: true
+            useRowIdInput: true
+          isSplitRun: true
+          outgoingConnections:
+            - row->"*.row.occur" 12MIdxPq8IMZn1efKW7vA/object
+          splitRunMax: 1000
+          visualData: 1359.732428499095/991.4875876625573/280/307//
+        '[LPe6p_UmyywEC-bfEDhg4]:destructure "*.id.ws"':
+          data:
+            code: ""
+            paths:
+              - $.value
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"*.load.wordstem" Dd392lLAM7vwz9D_K-el8/rowId
+          splitRunMax: 1000
+          visualData: 1021.4067356755106/930.467872578416/280/310//
+        '[Ny_8PgQXhzK9JwJgXOVjt]:coalesce "pass"':
+          data:
+            code: ""
+          outgoingConnections:
+            - output->"*.row.wordstem" c9t1ZpvUGLQ1DwfVDC9UE/rowOccurrences
+          visualData: 2318.0543913401793/888.3026904939444/195.87251276500137/293//
+        '[PDhEP8FDrXF8VjVYx3G4b]:object "default.wordstems"':
+          data:
+            jsonTemplate: |-
+              [
+                {
+                  "value": "기다리다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 1,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "동안",
+                  "occurrences": [
+                    {
+                      "wordIndex": 2,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "산호",
+                  "occurrences": [
+                    {
+                      "wordIndex": 4,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "지난주",
+                  "occurrences": [
+                    {
+                      "wordIndex": 6,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "이사",
+                  "occurrences": [
+                    {
+                      "wordIndex": 7,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "마치다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 8,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "어머니",
+                  "occurrences": [
+                    {
+                      "wordIndex": 10,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "얘기",
+                  "occurrences": [
+                    {
+                      "wordIndex": 11,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "듣다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 12,
+                      "chunkIndex": 0
+                    }
+                  ]
+                },
+                {
+                  "value": "삼십삼",
+                  "occurrences": [
+                    {
+                      "wordIndex": 0,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "년",
+                  "occurrences": [
+                    {
+                      "wordIndex": 1,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "가깝다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 2,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "한집",
+                  "occurrences": [
+                    {
+                      "wordIndex": 3,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "꾸리다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 4,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "오다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 5,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "살림",
+                  "occurrences": [
+                    {
+                      "wordIndex": 6,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "옮기다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 7,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "것",
+                  "occurrences": [
+                    {
+                      "wordIndex": 8,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "짐",
+                  "occurrences": [
+                    {
+                      "wordIndex": 10,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "어마무시하다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 11,
+                      "chunkIndex": 1
+                    }
+                  ]
+                },
+                {
+                  "value": "추리다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 1,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "나누다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 2,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "버리다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 3,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "많다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 5,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "결국",
+                  "occurrences": [
+                    {
+                      "wordIndex": 6,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "트럭",
+                  "occurrences": [
+                    {
+                      "wordIndex": 8,
+                      "chunkIndex": 2
+                    }
+                  ]
+                },
+                {
+                  "value": "동원되다",
+                  "occurrences": [
+                    {
+                      "wordIndex": 13,
+                      "chunkIndex": 2
+                    }
+                  ]
+                }
+              ]
+          outgoingConnections:
+            - output->"input.wordstems" 2MnpoUVYIOVryUUmJ6P7u/default
+          visualData: 227.42340496348552/630.407634639136/230/321//
+        '[_mIlpc2n3sh976_7VRUrj]:code "*.tryparse"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                obj: {
+                  type: 'any',
+                  value: JSON.parse(inputs.str?.value || 'null')
+                }
+              }
+            inputNames:
+              - str
+            outputNames:
+              - obj
+          isSplitRun: true
+          outgoingConnections:
+            - obj->"pass" Ny_8PgQXhzK9JwJgXOVjt/input1
+          splitRunMax: 1000
+          visualData: 1948.9254153498287/890.3683531269443/230/318//
+        '[c9t1ZpvUGLQ1DwfVDC9UE]:code "*.row.wordstem"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: >-
+              function getRow(wordstem, rowOccurrences, sourceTextFile) {
+                let occurrences = new Map()
+
+                // define current sourceTextFile
+                wordstem.occurrences.forEach(o => {
+                  o.sourceTextFile = sourceTextFile
+                })
+
+                // union occurrences
+                if (rowOccurrences) {
+                  wordstem.occurrences = wordstem.occurrences.concat(rowOccurrences)
+                }
+                 
+                // remove duplicates
+                wordstem.occurrences
+                .forEach((o) => {
+                  occurrences.set(
+                    `${o.sourceTextFile}-${o.chunkIndex}-${o.wordIndex}`,
+                    {
+                      chunkIndex: o.chunkIndex,
+                      wordIndex: o.wordIndex,
+                      sourceTextFile: o.sourceTextFile
+                    }
+                  )
+                })
+
+                return [
+                  wordstem.value,
+                  JSON.stringify(Array.from(
+                    occurrences.values()
+                  ))
+                ]
+              }
+
+
+              return {
+                row: {
+                  type: 'string[]',
+                  value: getRow(
+                    inputs.wordstem.value, 
+                    inputs.rowOccurrences?.value,
+                    inputs.sourceTextFile.value
+                  )
+                }
+              }
+            inputNames:
+              - wordstem
+              - rowOccurrences
+              - sourceTextFile
+            jsonTemplate: ""
+            outputNames:
+              - row
+          isSplitRun: true
+          isSplitSequential: true
+          outgoingConnections:
+            - row->"*.destruct" vKlUpadY-1Uz5viPrv7Fx/object
+          splitRunMax: 1000
+          visualData: 1265.496458050827/431.4552298180623/323.87223657507/316//
+        '[ePSskxf3kLxXXCBKk7tqc]:appendToDataset "*.write.wordstem"':
+          data:
+            datasetId: data.word-stems
+          isSplitRun: true
+          isSplitSequential: true
+          splitRunMax: 1000
+          visualData: 2297.112956694008/589.1885960950244/280/293//
+        '[rDcRg44F3EIlQ87c13xS-]:graphInput "input.dataset"':
+          data:
+            dataType: string
+            defaultValue: data.word-stems
+            id: datasetId
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"*.load.wordstem" Dd392lLAM7vwz9D_K-el8/datasetId
+          visualData: 613.205358702375/1057.5680002895112/330/312//
+        '[rDwtSfSsknC6x28dae2AR]:graphInput "input.sourcefile"':
+          data:
+            dataType: string
+            defaultValue: file1.txt
+            id: sourceTextFile
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"*.row.wordstem" c9t1ZpvUGLQ1DwfVDC9UE/sourceTextFile
+          visualData: 621.4596401990534/586.0785581751347/330/315//
+        '[vKlUpadY-1Uz5viPrv7Fx]:destructure "*.destruct"':
+          data:
+            paths:
+              - $[0]
+              - $
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"*.write.wordstem" ePSskxf3kLxXXCBKk7tqc/id
+            - match_1->"*.write.wordstem" ePSskxf3kLxXXCBKk7tqc/data
+          splitRunMax: 1000
+          visualData: 1816.3575641422826/603.6990919753531/280/322//
+        '[wY2ji2oYdkpDj00cJu85A]:object "Object"':
+          data:
+            jsonTemplate: "[null]"
+          outgoingConnections:
+            - output->"pass" Ny_8PgQXhzK9JwJgXOVjt/input2
+          visualData: 2001.0751354127005/1169.1288948658407/230/293//
+  metadata:
+    description: Extract vocabulary from source/ reference texts.
+    id: BRh0whHfrB9SzpdDdDtLw
+    mainGraphId: gYm0T7CAS0rCpNed6c9NV
+    title: vocab-extractor
+  plugins:
+    - id: openai
+      name: OpenAI
+      type: built-in
+  references: []
