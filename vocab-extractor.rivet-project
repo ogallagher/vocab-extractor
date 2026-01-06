@@ -81,8 +81,8 @@ data:
         '[UCNldXv3crd01btgKCG7H]:readFile "schema.wordstemsraw"':
           data:
             asBinary: false
-            errorOnMissingFile: false
-            path: /Users/anyone/Documents/owen/vocab-extractor/typeSchema/WordStemsRaw.json
+            errorOnMissingFile: true
+            path: /Users/owengallagher/Documents/vocab-extractor/typeSchema/WordStemsRaw.json
             text: ""
             usePathInput: false
           outgoingConnections:
@@ -132,8 +132,8 @@ data:
         '[b7Oxo_KlieJTd2GoplzSj]:readFile "schema.wordstems"':
           data:
             asBinary: false
-            errorOnMissingFile: false
-            path: /Users/anyone/Documents/owen/vocab-extractor/typeSchema/WordStems.json
+            errorOnMissingFile: true
+            path: /Users/owengallagher/Documents/vocab-extractor/typeSchema/WordStems.json
             text: ""
             usePathInput: false
           outgoingConnections:
@@ -578,18 +578,61 @@ data:
             useAsGraphPartialOutput: false
             useErrorOutput: false
           outgoingConnections:
+            - wordstems->"arr-notempty" EpXRCUFvF5ZsqrBSph9AG/arr
             - wordstems->"graph.write" DkqJzsDn4qG8euW3dn4Ko/wordStems
-          visualData: 665.8087641043716/467.31793755662363/330/297//
+          visualData: 669.3271407716808/507.77926923068003/330/433//
+        '[0Z_27haXARL2fG6I9kQJP]:getDatasetRow "read.srctxtrow"':
+          data:
+            datasetId: data.source-texts
+            rowId: ""
+            useRowIdInput: true
+          outgoingConnections:
+            - row->"destruct-srctxt" Ih5x4KQ_gd4z7EaohksUf/object
+          visualData: -284.44663489776593/47.14978531863885/280/392//
+        '[2U3wyqydxcSXDRoomRMxH]:appendToDataset "write.srctxt"':
+          data:
+            datasetId: data.source-texts
+          isConditional: true
+          visualData: 1498.8933102305348/62.11967804144408/280/429//
+        '[5EXtq3oBbZskFuqbAiQP7]:text "id"':
+          data:
+            normalizeLineEndings: true
+            text: data.source-texts
+          outgoingConnections:
+            - output->"data.source-texts" cYhIWMvpaIGq_FPio4tsd/datasetId
+          visualData: -1790.4112035216317/268.2563520587749/176.43899750419428/365//
+        '[5kcztMyaahGNu8bCKVpmk]:extractObjectPath "parse.srctextpath"':
+          data:
+            path: $.filePath
+            usePathInput: false
+          outgoingConnections:
+            - match->"in.sourcetextpath" vmDJDPT5cw_mKepv_olq4/input1
+          visualData: -973.2735865213594/645.4493803327719/220.1875966557427/412//
         '[85x_Zabv0t_mtAKyggzzt]:pop "Pop"':
           outgoingConnections:
             - lastItem->"graph.write" DkqJzsDn4qG8euW3dn4Ko/sourceTextFile
           visualData: 170.2514258002787/731.5524511702076/230/311//
+        '[D9S4G9oq89CcRMI8qtPhW]:extractObjectPath "parse.lastchunkidx"':
+          data:
+            path: $.lastReadChunkIndex
+            usePathInput: false
+          outgoingConnections:
+            - match->"lastidx" Vtrm8s1bi4wyMTDn__A9O/input1
+          visualData: -975.5447603010493/414.73344015110325/230.74272665767057/406//
+        '[DZTB76-tTPC6420t05QJK]:number "defaultidx"':
+          data:
+            round: false
+            roundTo: 0
+            value: -1
+          outgoingConnections:
+            - value->"lastidx" Vtrm8s1bi4wyMTDn__A9O/input2
+          visualData: -1014.1322387274994/251.70727564232897/220.32608763774647/436//
         '[DkqJzsDn4qG8euW3dn4Ko]:subGraph "graph.write"':
           data:
             graphId: uqvzYd5WFrIJVDFYqJmFR
             useAsGraphPartialOutput: false
             useErrorOutput: false
-          visualData: 1147.4932263151015/455.592524319307/330/302//
+          visualData: 1307.5793646776726/436.2414526491061/330/431//
         '[EOiRw4ed1TXaqWwK2eCe7]:split "split"':
           data:
             delimiter: /
@@ -597,6 +640,62 @@ data:
           outgoingConnections:
             - splitString->"Pop" 85x_Zabv0t_mtAKyggzzt/array
           visualData: -143.03723206137792/729.762230268141/151.104095051204/310//
+        '[EpXRCUFvF5ZsqrBSph9AG]:code "arr-notempty"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                notEmpty: {
+                  type: 'boolean',
+                  value: inputs.arr.value && inputs.arr.value.length > 0
+                }
+              };
+            inputNames:
+              - arr
+            outputNames:
+              - notEmpty
+          outgoingConnections:
+            - notEmpty->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/$if
+          visualData: 1096.7790967441006/-114.78224827893945/230/432//
+        '[Ih5x4KQ_gd4z7EaohksUf]:destructure "destruct-srctxt"':
+          data:
+            jsonTemplate: ""
+            paths:
+              - $.data[0]
+              - $.data[1]
+              - $.data[2]
+              - $.data[3]
+          outgoingConnections:
+            - match_0->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/filePath
+            - match_1->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/lastReadWhen
+            - match_2->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/chunkDelim
+            - match_3->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/chunkFragmentsPath
+          visualData: 22.132649969368526/-31.7766157978485/281.4253954896059/391//
+        '[LQhud7IHtv00kB9i6Al3O]:code "not"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                res: {
+                  type: 'boolean',
+                  value: !inputs.val.value
+                }
+              }
+            inputNames:
+              - val
+            outputNames:
+              - res
+          outgoingConnections:
+            - res->"uinput.source-textpath" qBOtklhVNgn5wpl7hknJx/$if
+          visualData: -1529.4181638501207/753.7269473955585/230/365//
         '[MGqzT1VzmeFbbzIKTHwlQ]:destructure "*.destruct"':
           data:
             paths:
@@ -607,57 +706,109 @@ data:
             - match_0->"graph.wordstems" 0Cx4unwVTMUuY9U8938rj/sourceTextChunks
             - match_1->"graph.wordstems" 0Cx4unwVTMUuY9U8938rj/chunkIndexes
           splitRunMax: 1000
-          visualData: 256.50967477210116/459.0488113655597/267.1953260851858/301//
-        '[OQGBZ39r2fysQNcNkEDOY]:graphInput "input.chunkstart"':
-          data:
-            dataType: number
-            defaultValue: "46"
-            id: chunkStart
-            useDefaultValueInput: false
-          outgoingConnections:
-            - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/chunkStart
-          visualData: -680.2010939921636/219.67136647136562/276.835425793245/319//
+          visualData: 258.30777226305145/502.2031511483663/267.1953260851858/367//
         '[QPGM-Iz_634lriWPxRI5H]:subGraph "graph.sourcetext"':
           data:
             graphId: tQg6CFgBtB5y7gO_Liris
             useAsGraphPartialOutput: false
             useErrorOutput: false
           outgoingConnections:
+            - lastChunkIndex->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/lastChunkIndex
             - sourcetextchunks->"*.destruct" MGqzT1VzmeFbbzIKTHwlQ/object
-          visualData: -207.47624657264058/446.95430183503765/330/309//
+          visualData: -138.8679015601101/341.40300181576004/330/434//
         '[TmLiiBdRwzsdNfNTVOKhs]:text "id"':
           data:
             normalizeLineEndings: true
             text: data.word-stems
           outgoingConnections:
             - output->"data.word-stems" pAB4nyDGQ0AsKVOKHWhhM/datasetId
-          visualData: 336.90454679923596/191.64379075526432/176.43899750419428/306//
+          visualData: 494.7338315405635/301.1850951141946/176.43899750419428/388//
+        '[U5udn4TazSU4Z0GxDrEdV]:object "srctxtrow"':
+          data:
+            code: ""
+            jsonTemplate: |-
+              [
+                "{{filePath}}",
+                "{{lastReadWhen}}",
+                "{{chunkDelim}}",
+                "{{chunkFragmentsPath}}",
+                {{lastChunkIndex}}
+              ]
+          outgoingConnections:
+            - output->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/data
+          visualData: 334.70544209749346/-111.35958626233406/327.7618646881791/390//
+        '[V7HMilimN1ZcrB-iF8D89]:pop "Pop"':
+          outgoingConnections:
+            - lastItem->"in.sourcetextpath" vmDJDPT5cw_mKepv_olq4/input2
+          visualData: -938.9507383782798/892.5791432365859/230/411//
+        '[Vtrm8s1bi4wyMTDn__A9O]:coalesce "lastidx"':
+          outgoingConnections:
+            - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/lastReadChunkIndex
+            - output->"inc" wAnxTfwA-eECRdnOaJoC_/b
+          visualData: -690.5562502490005/351.40266013953664/189.2922709098591/423//
         '[bn4Z6Y_y1NN8p8qla2Nbb]:graphInput "input.chunkcount"':
           data:
             dataType: number
-            defaultValue: "20"
+            defaultValue: "10"
             id: chunkCount
             useDefaultValueInput: false
           description: Count of chunks from within source text. To not limit, provide a
             negative value.
           outgoingConnections:
             - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/chunkLength
-          visualData: -678.2711170479669/425.2542947404687/287.8349928705046/321//
-        '[jjH3ZRSl2aCQIRPifkfsI]:graphInput "input.sourcetextpath"':
+          visualData: -705.2992243075497/-43.03101666457674/287.8349928705046/438//
+        '[cYhIWMvpaIGq_FPio4tsd]:createDataset "data.source-texts"':
           data:
-            dataType: string
-            defaultValue: /Users/anyone/Documents/owen/vocab-extractor/data/sourceText/한뫼의-방.txt
-            editor: auto
-            id: sourceTextPath
-            useDefaultValueInput: false
+            text: ""
           outgoingConnections:
-            - data->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/sourceTextPath
-            - data->"split" EOiRw4ed1TXaqWwK2eCe7/string
-          visualData: -617.400466690516/671.115457088351/268.8199608429352/320//
+            - datasetId_out->"graph.config"
+              r3TwrZkJVj-Xs6YKz0gM-/data.source-texts.id
+          visualData: -1594.6030361617961/302.99553413342886/301.34829576976176/365//
         '[pAB4nyDGQ0AsKVOKHWhhM]:createDataset "data.word-stems"':
           outgoingConnections:
             - datasetId_out->"graph.write" DkqJzsDn4qG8euW3dn4Ko/datasetId
-          visualData: 584.703917418598/231.84236994885526/280/304//
+          visualData: 711.3394645939622/327.65842977876173/280/389//
+        '[qBOtklhVNgn5wpl7hknJx]:userInput "uinput.source-textpath"':
+          data:
+            prompt: "Path to source text:"
+            useInput: false
+          isConditional: true
+          outgoingConnections:
+            - output->"Pop" V7HMilimN1ZcrB-iF8D89/array
+          visualData: -1250.3246009887287/877.6149615701203/280/410//
+        '[r3TwrZkJVj-Xs6YKz0gM-]:subGraph "graph.config"':
+          data:
+            graphId: zox_xsWylg9I-RTqrW3Tl
+            useAsGraphPartialOutput: false
+            useErrorOutput: false
+          outgoingConnections:
+            - sourceTextLastRead->"not" LQhud7IHtv00kB9i6Al3O/val
+            - sourceTextLastRead->"parse.lastchunkidx"
+              D9S4G9oq89CcRMI8qtPhW/object
+            - sourceTextLastRead->"parse.srctextpath"
+              5kcztMyaahGNu8bCKVpmk/object
+          visualData: -1421.461258664041/518.2373012306257/330/365//
+        '[vmDJDPT5cw_mKepv_olq4]:coalesce "in.sourcetextpath"':
+          outgoingConnections:
+            - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/sourceTextPath
+            - output->"read.srctxtrow" 0Z_27haXARL2fG6I9kQJP/rowId
+            - output->"split" EOiRw4ed1TXaqWwK2eCe7/string
+            - output->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/id
+          visualData: -575.7040796215837/679.8476873496859/180/365//
+        '[wAnxTfwA-eECRdnOaJoC_]:evaluate "inc"':
+          data:
+            operation: +
+          outgoingConnections:
+            - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/chunkStart
+          visualData: -442.2381177864645/274.3856157899187/150.4651616567064/437//
+        '[wEvhefAe0W6HG9kXpqd-g]:number "step"':
+          data:
+            round: false
+            roundTo: 0
+            value: 1
+          outgoingConnections:
+            - value->"inc" wAnxTfwA-eECRdnOaJoC_/a
+          visualData: -899.9378835918848/92.06571206791958/154.35490165285114/435//
     tQg6CFgBtB5y7gO_Liris:
       metadata:
         description: ""
@@ -698,12 +849,138 @@ data:
               - enumerated
           outgoingConnections:
             - enumerated->"slice.chunks" osqV0Bo_Wu--wV2Ka54k0/input
-          visualData: -340.13671299881304/270.7932047233539/230/317//
-        '[Ry6Ke58Yh22wJ0PXd7gXa]:graphOutput "output.chunks"':
+          visualData: 38.999173135006785/514.5234172379523/230/329//
+        '[F34x6yGrP_01BB7QTXbaW]:graphInput "in.chunkdelim"':
+          data:
+            dataType: string
+            defaultValue: "[,.?!]\\s*"
+            delimiter: ""
+            id: chunkDelim
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"sourcetext.chunks" uamIrjwiJsPdEeOanB3Pv/delimiter
+            - data->"srctxtrow" v_5aH2Rde2bbVjc-MAplk/chunkDelim
+          visualData: -1346.070247414516/544.2463394634217/330/325//
+        '[F9jATRHMKlinN13WomaX-]:graphOutput "out.lastchunkidx"':
+          data:
+            dataType: number
+            id: lastChunkIndex
+          visualData: 958.6582744031534/818.8289169519359/330/368//
+        '[HE8oJPL5t-WIbqYfuV96w]:appendToDataset "write.srctxt"':
+          data:
+            datasetId: data.source-texts
+          visualData: 519.5775597352947/-351.5153989017426/280/369//
+        '[J3E0-S3zkGz3kxnoSIqIr]:code "lastchunkidx"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                lastChunkIdx: {
+                  type: 'number',
+                  value: inputs.chunks.value.reduce(
+                    /**
+                     * @param {number} prev
+                     * @param { {index: number, chunk: string} } curr
+                     */
+                    (prev, curr) => {
+                      if (curr.index > prev) {
+                        return curr.index
+                      }
+                      else {
+                        return prev
+                      }
+                    },
+                    -1
+                  )
+                }
+              };
+            inputNames:
+              - chunks
+            outputNames:
+              - lastChunkIdx
+          outgoingConnections:
+            - lastChunkIdx->"out.lastchunkidx" F9jATRHMKlinN13WomaX-/value
+          visualData: 634.7127636628032/802.7825692225645/230/367//
+        '[LWeZfGxOA6UVOl-N039UY]:code "chunksid"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: >-
+              
+              /**
+               * @param {string} sourceTextPath
+               */
+              function sourceTextPathToChunksPath(sourceTextPath) {
+                const pathParts = sourceTextPath.split('/')
+                const dirParts = pathParts.slice(0, -1)
+                const filePart = pathParts.at(-1)
+                const namePart = filePart.substring(0, filePart.lastIndexOf('.'))
+                const chunksFile = `data.${namePart}.chunks`
+
+                return {
+                  chunksDir: dirParts.join('/'),
+                  chunksFile
+                }
+              }
+
+
+              return {
+                chunksFileName: {
+                  type: 'string',
+                  value: sourceTextPathToChunksPath(inputs.sourceTextPath.value).chunksFile
+                }
+              }
+            inputNames:
+              - sourceTextPath
+            outputNames:
+              - chunksFileName
+          description: Save all source text chunks to file so that occurrences can be
+            mapped back to their context.
+          outgoingConnections:
+            - chunksFileName->"data.srctxtchunks" Zg5a7RP9v59yVDgRzZSDm/datasetId
+            - chunksFileName->"srctxtrow"
+              v_5aH2Rde2bbVjc-MAplk/chunkFragmentsPath
+          visualData: -352.3976745936806/-68.18961843198352/230/336//
+        '[OJOiyG79sYXaIaKRYvZzU]:code "chunks.filter"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                chunks: {
+                  type: 'string[]',
+                  value: inputs.chunks.value.filter((c) => c && c.length > 0)
+                }
+              }
+            inputNames:
+              - chunks
+            outputNames:
+              - chunks
+          outgoingConnections:
+            - chunks->"array.length" Zib2wwrn6Fs2RWFTlw6Og/arr
+            - chunks->"chunkrows" pkCJsz5wSpvZ1t10j2TPd/chunks
+            - chunks->"enum.chunks" 9TnkiR9FGQcJkCPGkg2SD/chunks
+          visualData: -516.1856694607055/581.1308053774657/230/351//
+        '[Ry6Ke58Yh22wJ0PXd7gXa]:graphOutput "out.chunks"':
           data:
             dataType: object[]
             id: sourcetextchunks
-          visualData: 281.14434168237347/341.34677705568686/300/298//
+          visualData: 861.4369662495969/579.4117209348204/300/366//
+        '[SBRGF6LisWdddh-emse7M]:replaceDataset "write.srctxtchunks"':
+          data:
+            datasetId: ""
+            useDatasetIdInput: true
+          visualData: 373.15027071821305/114.87701149725596/280/344//
         '[Y91cddKjmXasS9oBfXC-C]:readFile "read.sourcetext"':
           data:
             asBinary: false
@@ -713,6 +990,10 @@ data:
           outgoingConnections:
             - content->"clean.sourcetext" 6AHYnsZjG6qIgsI-hrsqZ/input
           visualData: -1373.4106697113375/302.6720578141565/280/182//
+        '[Zg5a7RP9v59yVDgRzZSDm]:createDataset "data.srctxtchunks"':
+          outgoingConnections:
+            - datasetId_out->"write.srctxtchunks" SBRGF6LisWdddh-emse7M/datasetId
+          visualData: -1.0626485076889214/-106.15566418030237/216.1059615793787/342//
         '[Zib2wwrn6Fs2RWFTlw6Og]:code "array.length"':
           data:
             allowConsole: false
@@ -733,13 +1014,33 @@ data:
               - len
           outgoingConnections:
             - len->"If/Else" iuN64pXfbWqwRK4v8GtMu/false
-          visualData: -314.47073673806824/776.7422541767751/230/320//
+          visualData: -311.0170049315482/850.9974880169566/230/352//
         '[Zkl8VFQXcGD0BErsJRvTo]:compare "ispositive"':
           data:
             comparisonFunction: ">"
           outgoingConnections:
             - output->"If/Else" iuN64pXfbWqwRK4v8GtMu/if
           visualData: -520.4695216996184/1058.2739269575604/190/313//
+        '[crjRQoK-o-cM2IpReD_3W]:code "when.now"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                now: {
+                  type: 'string',
+                  value: new Date().toISOString()
+                }
+              }
+            inputNames: []
+            outputNames:
+              - now
+          outgoingConnections:
+            - now->"srctxtrow" v_5aH2Rde2bbVjc-MAplk/lastReadWhen
+          visualData: -201.07084169079363/-627.9142504531451/230/362//
         '[iONI6mOSMTBkthrbFhFPo]:graphInput "input.chunkstart"':
           data:
             dataType: number
@@ -748,7 +1049,7 @@ data:
             useDefaultValueInput: false
           outgoingConnections:
             - data->"slice.chunks" osqV0Bo_Wu--wV2Ka54k0/start
-          visualData: -969.6108390544886/752.0728123611182/330/315//
+          visualData: -969.6108390544886/817.6937166849996/330/347//
         '[iuN64pXfbWqwRK4v8GtMu]:ifElse "If/Else"':
           data:
             unconnectedControlFlowExcluded: true
@@ -768,9 +1069,38 @@ data:
             useCountInput: true
             useStartInput: true
           outgoingConnections:
-            - output->"output.chunks" Ry6Ke58Yh22wJ0PXd7gXa/value
-          visualData: -35.27602274959346/439.8958611653811/230/304//
-        '[qPWliJvf9u9fTadbLfOjF]:graphInput "input.chunklength"':
+            - output->"lastchunkidx" J3E0-S3zkGz3kxnoSIqIr/chunks
+            - output->"out.chunks" Ry6Ke58Yh22wJ0PXd7gXa/value
+          visualData: 352.88690829217444/683.6260736799795/230/329//
+        '[pkCJsz5wSpvZ1t10j2TPd]:code "chunkrows"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: |-
+              return {
+                chunkRow: {
+                  type: 'string[][]',
+                  value: inputs.chunks.value.map((chunkStr, chunkIdx) => {
+                    return [
+                      // index
+                      chunkIdx,
+                      // value
+                      chunkStr
+                    ]
+                  })
+                }
+              }
+            inputNames:
+              - chunks
+            outputNames:
+              - chunkRow
+          outgoingConnections:
+            - chunkRow->"write.srctxtchunks" SBRGF6LisWdddh-emse7M/data
+          visualData: -36.11694835441576/95.8814865613955/230/345//
+        '[qPWliJvf9u9fTadbLfOjF]:graphInput "in.chunklen"':
           data:
             dataType: number
             defaultValue: "5"
@@ -780,6 +1110,15 @@ data:
             - data->"If/Else" iuN64pXfbWqwRK4v8GtMu/true
             - data->"ispositive" Zkl8VFQXcGD0BErsJRvTo/a
           visualData: -950.2601954068523/1001.3108720798335/330/312//
+        '[rc5phN0QrkF-SUyYOJA03]:graphInput "in.lastchunkidx"':
+          data:
+            dataType: number
+            defaultValue: "-1"
+            id: lastReadChunkIndex
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"srctxtrow" v_5aH2Rde2bbVjc-MAplk/lastChunkIndex
+          visualData: -558.8190078877341/-286.05724401911914/330/null//
         '[u8rJgQHhMZHrQ9OzsrZ1D]:code "sourcetext"':
           data:
             allowConsole: false
@@ -804,21 +1143,38 @@ data:
         '[uamIrjwiJsPdEeOanB3Pv]:split "sourcetext.chunks"':
           data:
             code: ""
-            delimiter: "[,.?!]\\s*"
+            delimiter: ""
             regex: ([가-힣]+[,.?!;\-—]*)
+            useDelimiterInput: true
           outgoingConnections:
-            - splitString->"array.length" Zib2wwrn6Fs2RWFTlw6Og/arr
-            - splitString->"enum.chunks" 9TnkiR9FGQcJkCPGkg2SD/chunks
-          visualData: -711.2436836361694/574.9311673810465/318.01208798636435/289//
-        '[zIZpsaJAVT9aL2wD0KnBA]:graphInput "input.sourcetextpath"':
+            - splitString->"chunks.filter" OJOiyG79sYXaIaKRYvZzU/chunks
+          visualData: -882.203408058913/566.2968378647463/318.01208798636435/346//
+        '[v_5aH2Rde2bbVjc-MAplk]:object "srctxtrow"':
+          data:
+            code: ""
+            jsonTemplate: |-
+              [
+                "{{filePath}}",
+                "{{lastReadWhen}}",
+                "{{chunkDelim}}",
+                "{{chunkFragmentsPath}}",
+                {{lastChunkIndex}}
+              ]
+          outgoingConnections:
+            - output->"write.srctxt" HE8oJPL5t-WIbqYfuV96w/data
+          visualData: 95.19797546729164/-595.0417053669597/327.7618646881791/360//
+        '[zIZpsaJAVT9aL2wD0KnBA]:graphInput "in.srctxtpath"':
           data:
             dataType: string
-            defaultValue: /Users/anyone/Documents/owen/vocab-extractor/data/sourceText/한뫼의-방.txt
+            defaultValue: /Users/owengallagher/Documents/vocab-extractor/data/sourceText/늦은-오후의-일.txt
             editor: auto
             id: sourceTextPath
             useDefaultValueInput: false
           outgoingConnections:
+            - data->"chunksid" LWeZfGxOA6UVOl-N039UY/sourceTextPath
             - data->"read.sourcetext" Y91cddKjmXasS9oBfXC-C/path
+            - data->"srctxtrow" v_5aH2Rde2bbVjc-MAplk/filePath
+            - data->"write.srctxt" HE8oJPL5t-WIbqYfuV96w/id
           visualData: -1706.7974195104202/291.17576897126355/268.8199608429352/297//
     uqvzYd5WFrIJVDFYqJmFR:
       metadata:
@@ -1253,6 +1609,158 @@ data:
           outgoingConnections:
             - output->"pass" Ny_8PgQXhzK9JwJgXOVjt/input2
           visualData: 2001.0751354127005/1169.1288948658407/230/293//
+    zox_xsWylg9I-RTqrW3Tl:
+      metadata:
+        description: ""
+        id: zox_xsWylg9I-RTqrW3Tl
+        name: config
+      nodes:
+        '[A7aAkj_edawqCWiJ1Nu2o]:destructure "*.destruct-srctxt"':
+          data:
+            jsonTemplate: ""
+            paths:
+              - $.data[0]
+              - $.data[1]
+              - $.data[2]
+              - $.data[3]
+              - $.data[4]
+          isSplitRun: true
+          outgoingConnections:
+            - match_0->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/filePath
+            - match_1->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/lastReadWhen
+            - match_2->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/chunkDelim
+            - match_3->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/chunkFragmentsPath
+            - match_4->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/lastReadChunkIndex
+          splitRunMax: null
+          visualData: 462.59384047595233/515.6981655771044/281.4253954896059/13//
+        '[EmVlvA9HY4Lzd9582oPFV]:code "srctxt-summary"':
+          data:
+            allowConsole: false
+            allowFetch: false
+            allowProcess: false
+            allowRequire: false
+            allowRivet: false
+            code: >-
+              /**
+               * @typedef { {
+               *  filePath: string|null
+               *  lastReadWhen: string
+               *  chunkDelim: string
+               *  chunkFragmentsPath: string
+               *  lastReadChunkIndex: number|null
+               * } } SourceTextRaw
+               * 
+               * @typedef { {
+               *  filePath: string
+               *  lastReadWhen: Date
+               *  chunkDelim: string
+               *  chunkFragmentsPath: string
+               *  lastReadChunkIndex: number
+               * } } SourceText
+               */
+
+              /**
+               * @param {SourceTextRaw} sourceText
+               * @return {SourceText}
+               */
+              function parseSourceText(sourceText) {
+                return {
+                  filePath: sourceText.filePath,
+                  lastReadWhen: new Date(sourceText.lastReadWhen),
+                  chunkDelim: sourceText.chunkDelim,
+                  chunkFragmentsPath: sourceText.chunkFragmentsPath,
+                  lastReadChunkIndex: parseInt(sourceText.lastReadChunkIndex || -1)
+                }
+              }
+
+
+              /**
+               * @param {SourceTextRaw[]} sourceTexts
+               * 
+               * @return {SourceText}
+               */
+              function getLastRead(sourceTexts) {
+                if (sourceTexts.length === 0 || !sourceTexts[0].filePath) {
+                  return null
+                }
+
+                const outRaw = sourceTexts.reduce(
+                  (prev, curr) => {
+                    if (!prev) return curr
+
+                    if (curr.lastReadWhen > prev.lastReadWhen) {
+                      return curr
+                    }
+                    else {
+                      return prev
+                    }
+                  },
+                  null
+                )
+
+                return parseSourceText(outRaw)
+              }
+
+
+              return {
+                sourceTextLastRead: {
+                  type: 'object',
+                  value: getLastRead(inputs.sourceTexts.value)
+                }
+              }
+            inputNames:
+              - sourceTexts
+            jsonTemplate: ""
+            outputNames:
+              - sourceTextLastRead
+          outgoingConnections:
+            - sourceTextLastRead->"out.srctxtlastread"
+              fuXMxxN-3VbFE_on_ry3-/value
+          visualData: 1208.0756815398745/266.2539548960597/385.3681083670508/15//
+        '[L8QgR6Gi96qYr9g3yzOeg]:comment "Comment"':
+          data:
+            backgroundColor: rgba(0,0,0,0.05)
+            color: rgba(255,255,255,1)
+            height: 118.21632451318214
+            text: Load source text path with latest read timestamp, if exists.
+          visualData: 803.2633624917789/116.58742848743287/473.20649614334343/8//
+        '[MsCwYsWQ3WLRdTPiB0O1v]:graphInput "in.data.source-texts"':
+          data:
+            dataType: string
+            defaultValue: data.source-texts
+            id: data.source-texts.id
+            useDefaultValueInput: false
+          outgoingConnections:
+            - data->"data.srctxt" aO7kihjXLmWA_8azDKQa9/datasetId
+          visualData: 35.21290813186269/165.19367216630448/330/21//
+        '[aO7kihjXLmWA_8azDKQa9]:loadDataset "data.srctxt"':
+          data:
+            datasetId: data.source-texts
+            useDatasetIdInput: true
+          outgoingConnections:
+            - dataset->"*.destruct-srctxt" A7aAkj_edawqCWiJ1Nu2o/object
+          visualData: 392.74946148525953/210.66353080142687/280/22//
+        '[fuXMxxN-3VbFE_on_ry3-]:graphOutput "out.srctxtlastread"':
+          data:
+            dataType: object
+            id: sourceTextLastRead
+          visualData: 1729.7704307356598/478.6378828473494/330/24//
+        '[qEKuUMzLLY1mBKp2CTl7n]:object "*.parse-srctxt"':
+          data:
+            code: ""
+            jsonTemplate: |-
+              {
+                "filePath": "{{filePath}}",
+                "lastReadWhen": "{{lastReadWhen}}",
+                "chunkDelim": "{{chunkDelim}}",
+                "chunkFragmentsPath": "{{chunkFragmentsPath}}",
+                "lastReadChunkIndex": "{{lastReadChunkIndex}}"
+              }
+          isSplitRun: true
+          outgoingConnections:
+            - output->"srctxt-summary" EmVlvA9HY4Lzd9582oPFV/sourceTexts
+          splitRunMax: null
+          visualData: 800.4125715125673/490.041046764197/327.7618646881791/26//
   metadata:
     description: Extract vocabulary from source/ reference texts.
     id: BRh0whHfrB9SzpdDdDtLw
