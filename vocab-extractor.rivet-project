@@ -606,7 +606,7 @@ data:
             path: $.filePath
             usePathInput: false
           outgoingConnections:
-            - match->"in.sourcetextpath" vmDJDPT5cw_mKepv_olq4/input1
+            - match->"in.srctxtpath" po14eUeYAuWPH4BggifGi/false
           visualData: -973.2735865213594/645.4493803327719/220.1875966557427/412//
         '[85x_Zabv0t_mtAKyggzzt]:pop "Pop"':
           outgoingConnections:
@@ -675,18 +675,21 @@ data:
             - match_2->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/chunkDelim
             - match_3->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/chunkFragmentsPath
           visualData: 22.132649969368526/-31.7766157978485/281.4253954896059/391//
-        '[LQhud7IHtv00kB9i6Al3O]:code "not"':
+        '[LQhud7IHtv00kB9i6Al3O]:code "noprevsrc"':
           data:
             allowConsole: false
             allowFetch: false
             allowProcess: false
             allowRequire: false
             allowRivet: false
-            code: |-
+            code: >-
               return {
                 res: {
                   type: 'boolean',
-                  value: !inputs.val.value
+                  value: (
+                    !inputs.val.value
+                    || inputs.val.value.lastReadChunkIndex >= inputs.val.value.totalChunkCount
+                  )
                 }
               }
             inputNames:
@@ -694,8 +697,9 @@ data:
             outputNames:
               - res
           outgoingConnections:
+            - res->"in.srctxtpath" po14eUeYAuWPH4BggifGi/if
             - res->"uinput.source-textpath" qBOtklhVNgn5wpl7hknJx/$if
-          visualData: -1529.4181638501207/753.7269473955585/230/365//
+          visualData: -1277.2551302612112/687.6409640460495/230/450//
         '[MGqzT1VzmeFbbzIKTHwlQ]:destructure "*.destruct"':
           data:
             paths:
@@ -715,6 +719,7 @@ data:
           outgoingConnections:
             - lastChunkIndex->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/lastChunkIndex
             - sourcetextchunks->"*.destruct" MGqzT1VzmeFbbzIKTHwlQ/object
+            - totalChunkCount->"srctxtrow" U5udn4TazSU4Z0GxDrEdV/totalChunkCount
           visualData: -138.8679015601101/341.40300181576004/330/434//
         '[TmLiiBdRwzsdNfNTVOKhs]:text "id"':
           data:
@@ -732,15 +737,16 @@ data:
                 "{{lastReadWhen}}",
                 "{{chunkDelim}}",
                 "{{chunkFragmentsPath}}",
-                {{lastChunkIndex}}
+                {{lastChunkIndex}},
+                {{totalChunkCount}}
               ]
           outgoingConnections:
             - output->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/data
           visualData: 334.70544209749346/-111.35958626233406/327.7618646881791/390//
         '[V7HMilimN1ZcrB-iF8D89]:pop "Pop"':
           outgoingConnections:
-            - lastItem->"in.sourcetextpath" vmDJDPT5cw_mKepv_olq4/input2
-          visualData: -938.9507383782798/892.5791432365859/230/411//
+            - lastItem->"in.srctxtpath" po14eUeYAuWPH4BggifGi/true
+          visualData: -942.5829223022731/1034.2002138262665/230/452//
         '[Vtrm8s1bi4wyMTDn__A9O]:coalesce "lastidx"':
           outgoingConnections:
             - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/lastReadChunkIndex
@@ -768,6 +774,15 @@ data:
           outgoingConnections:
             - datasetId_out->"graph.write" DkqJzsDn4qG8euW3dn4Ko/datasetId
           visualData: 711.3394645939622/327.65842977876173/280/389//
+        '[po14eUeYAuWPH4BggifGi]:ifElse "in.srctxtpath"':
+          data:
+            unconnectedControlFlowExcluded: true
+          outgoingConnections:
+            - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/sourceTextPath
+            - output->"read.srctxtrow" 0Z_27haXARL2fG6I9kQJP/rowId
+            - output->"split" EOiRw4ed1TXaqWwK2eCe7/string
+            - output->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/id
+          visualData: -575.7580696648513/658.4198657585374/205/449//
         '[qBOtklhVNgn5wpl7hknJx]:userInput "uinput.source-textpath"':
           data:
             prompt: "Path to source text:"
@@ -775,26 +790,20 @@ data:
           isConditional: true
           outgoingConnections:
             - output->"Pop" V7HMilimN1ZcrB-iF8D89/array
-          visualData: -1250.3246009887287/877.6149615701203/280/410//
+          visualData: -1290.0718513521608/1034.0000925608447/280/451//
         '[r3TwrZkJVj-Xs6YKz0gM-]:subGraph "graph.config"':
           data:
+            code: ""
             graphId: zox_xsWylg9I-RTqrW3Tl
             useAsGraphPartialOutput: false
             useErrorOutput: false
           outgoingConnections:
-            - sourceTextLastRead->"not" LQhud7IHtv00kB9i6Al3O/val
+            - sourceTextLastRead->"noprevsrc" LQhud7IHtv00kB9i6Al3O/val
             - sourceTextLastRead->"parse.lastchunkidx"
               D9S4G9oq89CcRMI8qtPhW/object
             - sourceTextLastRead->"parse.srctextpath"
               5kcztMyaahGNu8bCKVpmk/object
-          visualData: -1421.461258664041/518.2373012306257/330/365//
-        '[vmDJDPT5cw_mKepv_olq4]:coalesce "in.sourcetextpath"':
-          outgoingConnections:
-            - output->"graph.sourcetext" QPGM-Iz_634lriWPxRI5H/sourceTextPath
-            - output->"read.srctxtrow" 0Z_27haXARL2fG6I9kQJP/rowId
-            - output->"split" EOiRw4ed1TXaqWwK2eCe7/string
-            - output->"write.srctxt" 2U3wyqydxcSXDRoomRMxH/id
-          visualData: -575.7040796215837/679.8476873496859/180/365//
+          visualData: -1591.9614081040231/505.94900217188825/330/453//
         '[wAnxTfwA-eECRdnOaJoC_]:evaluate "inc"':
           data:
             operation: +
@@ -815,6 +824,11 @@ data:
         id: tQg6CFgBtB5y7gO_Liris
         name: source-text
       nodes:
+        '[5rOF6D9GjGvtStqX7qtPb]:graphOutput "out.chunkcount"':
+          data:
+            dataType: number
+            id: totalChunkCount
+          visualData: 128.08733553016293/1227.5421128913754/330/372//
         '[6AHYnsZjG6qIgsI-hrsqZ]:extractRegex "clean.sourcetext"':
           data:
             errorOnFailed: true
@@ -980,7 +994,7 @@ data:
           data:
             datasetId: ""
             useDatasetIdInput: true
-          visualData: 373.15027071821305/114.87701149725596/280/344//
+          visualData: 610.1050255952562/100.32715812761296/280/370//
         '[Y91cddKjmXasS9oBfXC-C]:readFile "read.sourcetext"':
           data:
             asBinary: false
@@ -993,7 +1007,7 @@ data:
         '[Zg5a7RP9v59yVDgRzZSDm]:createDataset "data.srctxtchunks"':
           outgoingConnections:
             - datasetId_out->"write.srctxtchunks" SBRGF6LisWdddh-emse7M/datasetId
-          visualData: -1.0626485076889214/-106.15566418030237/216.1059615793787/342//
+          visualData: 235.89210636935425/-120.70551754994537/216.1059615793787/370//
         '[Zib2wwrn6Fs2RWFTlw6Og]:code "array.length"':
           data:
             allowConsole: false
@@ -1014,6 +1028,8 @@ data:
               - len
           outgoingConnections:
             - len->"If/Else" iuN64pXfbWqwRK4v8GtMu/false
+            - len->"out.chunkcount" 5rOF6D9GjGvtStqX7qtPb/value
+            - len->"srctxtrow" v_5aH2Rde2bbVjc-MAplk/totalChunkCount
           visualData: -311.0170049315482/850.9974880169566/230/352//
         '[Zkl8VFQXcGD0BErsJRvTo]:compare "ispositive"':
           data:
@@ -1099,7 +1115,7 @@ data:
               - chunkRow
           outgoingConnections:
             - chunkRow->"write.srctxtchunks" SBRGF6LisWdddh-emse7M/data
-          visualData: -36.11694835441576/95.8814865613955/230/345//
+          visualData: 200.8378065226274/81.3316331917525/230/370//
         '[qPWliJvf9u9fTadbLfOjF]:graphInput "in.chunklen"':
           data:
             dataType: number
@@ -1158,7 +1174,8 @@ data:
                 "{{lastReadWhen}}",
                 "{{chunkDelim}}",
                 "{{chunkFragmentsPath}}",
-                {{lastChunkIndex}}
+                {{lastChunkIndex}},
+                {{totalChunkCount}}
               ]
           outgoingConnections:
             - output->"write.srctxt" HE8oJPL5t-WIbqYfuV96w/data
@@ -1624,6 +1641,7 @@ data:
               - $.data[2]
               - $.data[3]
               - $.data[4]
+              - $.data[5]
           isSplitRun: true
           outgoingConnections:
             - match_0->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/filePath
@@ -1631,6 +1649,7 @@ data:
             - match_2->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/chunkDelim
             - match_3->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/chunkFragmentsPath
             - match_4->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/lastReadChunkIndex
+            - match_5->"*.parse-srctxt" qEKuUMzLLY1mBKp2CTl7n/totalChunkCount
           splitRunMax: null
           visualData: 462.59384047595233/515.6981655771044/281.4253954896059/13//
         '[EmVlvA9HY4Lzd9582oPFV]:code "srctxt-summary"':
@@ -1648,6 +1667,7 @@ data:
                *  chunkDelim: string
                *  chunkFragmentsPath: string
                *  lastReadChunkIndex: number|null
+               *  totalChunkCount: number
                * } } SourceTextRaw
                * 
                * @typedef { {
@@ -1656,6 +1676,7 @@ data:
                *  chunkDelim: string
                *  chunkFragmentsPath: string
                *  lastReadChunkIndex: number
+               *  totalChunkCount: number
                * } } SourceText
                */
 
@@ -1669,7 +1690,8 @@ data:
                   lastReadWhen: new Date(sourceText.lastReadWhen),
                   chunkDelim: sourceText.chunkDelim,
                   chunkFragmentsPath: sourceText.chunkFragmentsPath,
-                  lastReadChunkIndex: parseInt(sourceText.lastReadChunkIndex || -1)
+                  lastReadChunkIndex: parseInt(sourceText.lastReadChunkIndex || -1),
+                  totalChunkCount: parseInt(sourceText.totalChunkCount)
                 }
               }
 
@@ -1754,7 +1776,8 @@ data:
                 "lastReadWhen": "{{lastReadWhen}}",
                 "chunkDelim": "{{chunkDelim}}",
                 "chunkFragmentsPath": "{{chunkFragmentsPath}}",
-                "lastReadChunkIndex": "{{lastReadChunkIndex}}"
+                "lastReadChunkIndex": "{{lastReadChunkIndex}}",
+                "totalChunkCount": "{{totalChunkCount}}"
               }
           isSplitRun: true
           outgoingConnections:
